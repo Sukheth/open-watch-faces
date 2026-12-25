@@ -1,0 +1,10 @@
+<properties xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+
+    <!-- Field values are the FIELD_ enum in HorizonFields.mc -->
+    <property id="TopField1" type="number">1</property>
+    <property id="TopField2" type="number">2</property>
+    <property id="BottomField" type="number">3</property>
+    <!-- Index into ACCENT_COLORS in HorizonSettings.mc -->
+    <property id="AccentColor" type="number">0</property>
+
+</properties>

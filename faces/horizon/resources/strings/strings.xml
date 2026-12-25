@@ -1,0 +1,34 @@
+<strings>
+    <string id="AppName">Horizon</string>
+
+    <!-- Settings titles -->
+    <string id="SettingsTitle">Horizon</string>
+    <string id="TopField1Title">Top field 1</string>
+    <string id="TopField2Title">Top field 2</string>
+    <string id="BottomFieldTitle">Bottom field</string>
+    <string id="AccentColorTitle">Accent colour</string>
+
+    <!-- Field choices: keep in the same order as the FIELD_ enum in HorizonFields.mc -->
+    <string id="FieldNone">None</string>
+    <string id="FieldTemperature">Temperature</string>
+    <string id="FieldWind">Wind</string>
+    <string id="FieldSunEvent">Next sunrise or sunset</string>
+    <string id="FieldHeartRate">Heart rate</string>
+    <string id="FieldSteps">Steps</string>
+    <string id="FieldCalories">Calories</string>
+    <string id="FieldBattery">Battery</string>
+    <string id="FieldHumidity">Humidity</string>
+    <string id="FieldRainChance">Chance of rain</string>
+    <string id="FieldFeelsLike">Feels like</string>
+    <string id="FieldFloors">Floors climbed</string>
+    <string id="FieldDistance">Distance</string>
+    <string id="FieldAltitude">Altitude</string>
+
+    <!-- Accent colours: keep in the same order as ACCENT_COLORS in HorizonSettings.mc -->
+    <string id="ColorOrange">Orange</string>
+    <string id="ColorYellow">Yellow</string>
+    <string id="ColorGreen">Green</string>
+    <string id="ColorBlue">Blue</string>
+    <string id="ColorRed">Red</string>
+    <string id="ColorWhite">White</string>
+</strings>

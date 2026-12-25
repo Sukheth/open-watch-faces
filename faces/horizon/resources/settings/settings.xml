@@ -1,0 +1,72 @@
+<settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <!-- List values are the FIELD_ enum in HorizonFields.mc and the index into ACCENT_COLORS in HorizonSettings.mc. -->
+
+    <setting propertyKey="@Properties.TopField1" title="@Strings.TopField1Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldNone</listEntry>
+            <listEntry value="1">@Strings.FieldTemperature</listEntry>
+            <listEntry value="2">@Strings.FieldWind</listEntry>
+            <listEntry value="3">@Strings.FieldSunEvent</listEntry>
+            <listEntry value="4">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="5">@Strings.FieldSteps</listEntry>
+            <listEntry value="6">@Strings.FieldCalories</listEntry>
+            <listEntry value="7">@Strings.FieldBattery</listEntry>
+            <listEntry value="8">@Strings.FieldHumidity</listEntry>
+            <listEntry value="9">@Strings.FieldRainChance</listEntry>
+            <listEntry value="10">@Strings.FieldFeelsLike</listEntry>
+            <listEntry value="11">@Strings.FieldFloors</listEntry>
+            <listEntry value="12">@Strings.FieldDistance</listEntry>
+            <listEntry value="13">@Strings.FieldAltitude</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.TopField2" title="@Strings.TopField2Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldNone</listEntry>
+            <listEntry value="1">@Strings.FieldTemperature</listEntry>
+            <listEntry value="2">@Strings.FieldWind</listEntry>
+            <listEntry value="3">@Strings.FieldSunEvent</listEntry>
+            <listEntry value="4">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="5">@Strings.FieldSteps</listEntry>
+            <listEntry value="6">@Strings.FieldCalories</listEntry>
+            <listEntry value="7">@Strings.FieldBattery</listEntry>
+            <listEntry value="8">@Strings.FieldHumidity</listEntry>
+            <listEntry value="9">@Strings.FieldRainChance</listEntry>
+            <listEntry value="10">@Strings.FieldFeelsLike</listEntry>
+            <listEntry value="11">@Strings.FieldFloors</listEntry>
+            <listEntry value="12">@Strings.FieldDistance</listEntry>
+            <listEntry value="13">@Strings.FieldAltitude</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.BottomField" title="@Strings.BottomFieldTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldNone</listEntry>
+            <listEntry value="1">@Strings.FieldTemperature</listEntry>
+            <listEntry value="2">@Strings.FieldWind</listEntry>
+            <listEntry value="3">@Strings.FieldSunEvent</listEntry>
+            <listEntry value="4">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="5">@Strings.FieldSteps</listEntry>
+            <listEntry value="6">@Strings.FieldCalories</listEntry>
+            <listEntry value="7">@Strings.FieldBattery</listEntry>
+            <listEntry value="8">@Strings.FieldHumidity</listEntry>
+            <listEntry value="9">@Strings.FieldRainChance</listEntry>
+            <listEntry value="10">@Strings.FieldFeelsLike</listEntry>
+            <listEntry value="11">@Strings.FieldFloors</listEntry>
+            <listEntry value="12">@Strings.FieldDistance</listEntry>
+            <listEntry value="13">@Strings.FieldAltitude</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.AccentColor" title="@Strings.AccentColorTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.ColorOrange</listEntry>
+            <listEntry value="1">@Strings.ColorYellow</listEntry>
+            <listEntry value="2">@Strings.ColorGreen</listEntry>
+            <listEntry value="3">@Strings.ColorBlue</listEntry>
+            <listEntry value="4">@Strings.ColorRed</listEntry>
+            <listEntry value="5">@Strings.ColorWhite</listEntry>
+        </settingConfig>
+    </setting>
+
+</settings>
