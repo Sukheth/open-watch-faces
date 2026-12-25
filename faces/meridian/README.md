@@ -32,7 +32,7 @@ In always-on mode the face shows only the time, as dim thin seven-segment digits
 ## Install
 
 - **Build it yourself:** from the repository root run `scripts/build.sh meridian`, then copy `faces/meridian/bin/meridian-fr965.prg` to the `GARMIN/APPS` folder on your watch over USB.
-- **Prebuilt:** `.prg` files will be attached to the repository's [Releases](https://github.com/Sukheth/open-watch-faces/releases) once the first release is cut.
+- **Prebuilt:** download `meridian-fr965.prg` from the repository's [Releases](https://github.com/Sukheth/open-watch-faces/releases) and copy it to `GARMIN/APPS` the same way.
 
 ## Permissions
 

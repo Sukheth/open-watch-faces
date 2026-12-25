@@ -71,7 +71,7 @@ On AMOLED watches the always-on view shows only the time, in thin dim digits tha
 ## Install
 
 - **Build it yourself:** from the repository root run `scripts/build.sh horizon`, then copy the `.prg` for your watch from `faces/horizon/bin/` to the `GARMIN/APPS` folder on the watch over USB.
-- **Prebuilt:** download the `.prg` for your watch from the repository's [Releases](https://github.com/Sukheth/open-watch-faces/releases), once a release includes this face.
+- **Prebuilt:** download `horizon-<watch>.prg` for your watch from the repository's [Releases](https://github.com/Sukheth/open-watch-faces/releases) and copy it to `GARMIN/APPS` the same way. The watch IDs are the ones in backticks under Compatible watches.
 
 ## Settings
 
