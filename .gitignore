@@ -1,0 +1,24 @@
+# Connect IQ build output
+bin/
+*.prg
+*.iq
+*.prg.debug.xml
+
+# Signing keys: never commit these
+.keys/
+*.der
+*.pem
+developer_key*
+
+# Local leftovers that must not be published
+/legacy/
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+
+# Local agent settings
+.claude/

@@ -1,0 +1,7 @@
+project.manifest = manifest.xml
+base.sourcePath = source
+
+# Shared helpers from barrels/common. Optional: delete these two lines and the
+# <iq:depends> entry in manifest.xml if the face does not use FaceKit.
+base.barrelPath = ../barrels/common/monkey.jungle
+base.FaceKit.annotations = Data;AlwaysOn
