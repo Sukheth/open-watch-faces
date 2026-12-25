@@ -32,6 +32,14 @@ Running in the simulator needs a GUI session: `connectiq`, then `monkeydo <prg> 
 - **Generated README blocks:** the watch list between `<!-- watches:start/end -->` in each face README and the gallery between `<!-- faces:start/end -->` in the root README are written by `scripts/faces.py sync`. `check` fails if they are stale, so run `sync` after changing a manifest, a face title/description or a first screenshot.
 - **CI** (`.github/workflows/ci.yml`): `check` always runs. `build` needs Garmin's SDK and device files, which cannot be redistributed, so it downloads them with repository secrets and stores only `Sdks/`, `Devices/` and `current-sdk.cfg` in the Actions cache (never the whole folder, which holds the login token). Fork pull requests build only on a cache hit.
 
+## Agent skill
+
+`skills/garmin-watch-face/` is a self-contained skill that teaches an agent to build Connect IQ watch faces (workflow, device table, compatibility, API, resources, build and publishing rules). It is kept outside `.claude/`, which this repository ignores; install it by copying the folder into `~/.claude/skills/` or a project's `.claude/skills/`.
+
+- `references/devices.md` is generated: `skills/garmin-watch-face/scripts/devices.py reference --out skills/garmin-watch-face/references/devices.md` after an SDK update.
+- `skills/garmin-watch-face/scripts/gen_font.py` is a copy of `scripts/gen_font.py` so the skill works on its own; change both together.
+- When a platform fact in `CONTRIBUTING.md` changes, update the skill's references too.
+
 ## Rules a face must meet
 
 `CONTRIBUTING.md` is the source of truth. The ones that are easy to break:

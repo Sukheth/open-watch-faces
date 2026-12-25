@@ -58,6 +58,7 @@ faces/<face>/     one self-contained Connect IQ project per watch face
 barrels/common/   FaceKit, an optional shared library (data readings, always-on helpers)
 template/         starter face copied by scripts/new-face.sh
 scripts/          build, scaffolding, font generation and checks
+skills/           an agent skill for building watch faces (see skills/README.md)
 ```
 
 ## Licence
