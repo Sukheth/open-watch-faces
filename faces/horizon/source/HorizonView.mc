@@ -2,6 +2,7 @@ import Toybox.Activity;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
+import Toybox.Position;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
@@ -13,7 +14,8 @@ import Toybox.Weather;
 // through the day. Three field slots and the accent colour are user settings.
 //
 // Every position is a fraction of the screen width, and the bitmap fonts are
-// generated per screen size, so the layout is the same on every round watch.
+// generated per screen size, so the layout is the same on every watch. On
+// screens taller than they are wide, the square layout is centred vertically.
 class HorizonView extends WatchUi.WatchFace {
 
     private const DIM = 0x555555;
@@ -79,7 +81,9 @@ class HorizonView extends WatchUi.WatchFace {
         }
         var hours = hour.format("%02d");
         var minutes = clock.min.format("%02d");
-        var timeY = w * 415 / 1000;
+        // The layout is a w-by-w square; on taller screens it is centred vertically
+        var originY = (dc.getHeight() - w) / 2;
+        var timeY = originY + w * 415 / 1000;
 
         // AMOLED always-on view: thin dim time only, moved every minute
         if (_sleeping && _burnInProtection) {
@@ -100,9 +104,9 @@ class HorizonView extends WatchUi.WatchFace {
         // top: weather icon, then two field slots stacked to its right
         var iconR = w * 55 / 1000;
         HorizonIcons.drawWeather(dc, weather != null ? weather.condition : null,
-            w * 36 / 100, w * 215 / 1000, iconR, _accent);
-        drawSlot(dc, w, _topField1, w * 46 / 100, w * 185 / 1000, false, weather, sunEvent);
-        drawSlot(dc, w, _topField2, w * 46 / 100, w * 250 / 1000, false, weather, sunEvent);
+            w * 36 / 100, originY + w * 215 / 1000, iconR, _accent);
+        drawSlot(dc, w, _topField1, w * 46 / 100, originY + w * 185 / 1000, false, weather, sunEvent);
+        drawSlot(dc, w, _topField2, w * 46 / 100, originY + w * 250 / 1000, false, weather, sunEvent);
 
         // time: hours and minutes either side of an accent-coloured colon
         var gap = w * 3 / 100;
@@ -113,7 +117,7 @@ class HorizonView extends WatchUi.WatchFace {
         dc.drawText(cx, timeY, _timeFont, ":", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
         // date and battery bars
-        var rowY = w * 590 / 1000;
+        var rowY = originY + w * 590 / 1000;
         var date = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
         var shortDate = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
@@ -122,10 +126,10 @@ class HorizonView extends WatchUi.WatchFace {
             Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
         drawBatteryBars(dc, w, w * 60 / 100, rowY);
 
-        drawSunGraph(dc, w, nowMinutes);
+        drawSunGraph(dc, w, originY, nowMinutes);
 
         // bottom field slot, centred
-        drawSlot(dc, w, _bottomField, cx, w * 845 / 1000, true, weather, sunEvent);
+        drawSlot(dc, w, _bottomField, cx, originY + w * 845 / 1000, true, weather, sunEvent);
     }
 
     function onEnterSleep() as Void {
@@ -143,12 +147,14 @@ class HorizonView extends WatchUi.WatchFace {
         var len = w * 25 / 1000;
         var thick = w * 12 / 1000 + 1;
         var margin = w * 15 / 1000;
-        var mid = w / 2 - thick / 2;
+        var h = dc.getHeight();
+        var midX = w / 2 - thick / 2;
+        var midY = h / 2 - thick / 2;
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(mid, margin, thick, len);
-        dc.fillRectangle(mid, w - margin - len, thick, len);
-        dc.fillRectangle(margin, mid, len, thick);
-        dc.fillRectangle(w - margin - len, mid, len, thick);
+        dc.fillRectangle(midX, margin, thick, len);
+        dc.fillRectangle(midX, h - margin - len, thick, len);
+        dc.fillRectangle(margin, midY, len, thick);
+        dc.fillRectangle(w - margin - len, midY, len, thick);
     }
 
     // One field: accent icon followed by white text. Left-aligned at x, or
@@ -192,10 +198,6 @@ class HorizonView extends WatchUi.WatchFace {
         }
         _sunrise = -1;
         _sunset = -1;
-        if (!(Weather has :getSunrise)) {
-            _sunHour = hour;
-            return;
-        }
         var location = weather != null ? weather.observationLocationPosition : null;
         if (location == null) {
             var info = Activity.getActivityInfo();
@@ -203,6 +205,18 @@ class HorizonView extends WatchUi.WatchFace {
         }
         if (location == null) {
             return; // no location yet: try again on the next update
+        }
+        querySunTimes(location);
+        _sunHour = hour;
+    }
+
+    // Weather.getSunrise and getSunset arrived in Connect IQ 3.3. Watches that
+    // top out at 3.2 cannot even compile a call to them, so monkey.jungle
+    // builds those with the empty variant below instead.
+    (:sunTimes)
+    private function querySunTimes(location as Position.Location) as Void {
+        if (!(Weather has :getSunrise)) {
+            return; // older firmware on a watch that otherwise supports it
         }
         var now = Time.now();
         var rise = Weather.getSunrise(location, now);
@@ -215,7 +229,10 @@ class HorizonView extends WatchUi.WatchFace {
                 _sunset = setMinutes;
             }
         }
-        _sunHour = hour;
+    }
+
+    (:noSunTimes)
+    private function querySunTimes(location as Position.Location) as Void {
     }
 
     private function minutesOfDay(moment as Time.Moment) as Number {
@@ -242,10 +259,10 @@ class HorizonView extends WatchUi.WatchFace {
     // The sun's height through the day as a curve over a horizon line. The
     // part above the horizon (daylight) is in the accent colour and a dot
     // marks the current time. The x axis runs from midnight to midnight.
-    private function drawSunGraph(dc as Dc, w as Number, nowMinutes as Number) as Void {
+    private function drawSunGraph(dc as Dc, w as Number, originY as Number, nowMinutes as Number) as Void {
         var left = w * 27 / 100;
         var width = w * 46 / 100;
-        var top = w * 645 / 1000;
+        var top = originY + w * 645 / 1000;
         var height = w * 13 / 100;
 
         var known = _sunrise >= 0;

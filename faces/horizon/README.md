@@ -13,6 +13,27 @@ A digital face built around the day's sunlight: weather on top, a large time wit
 ## Compatible watches
 
 <!-- watches:start -->
+- Approach® S50 (`approachs50`)
+- Approach® S70 42mm (`approachs7042mm`)
+- Approach® S70 47mm (`approachs7047mm`)
+- Approach® S72 43mm (`approachs7243mm`)
+- Approach® S72 47mm (`approachs7247mm`)
+- D2™ Air (`d2air`)
+- D2™ Air X10 (`d2airx10`)
+- D2™ Mach 1 (`d2mach1`)
+- D2™ Mach 2 (`d2mach2`)
+- D2™ Mach 2 Pro (`d2mach2pro`)
+- Descent™ G2 (`descentg2`)
+- Descent™ Mk2 / Mk2i (`descentmk2`)
+- Descent™ Mk2 S (`descentmk2s`)
+- Descent™ Mk3 43mm / Mk3i 43mm (`descentmk343mm`)
+- Descent™ Mk3i 51mm (`descentmk351mm`)
+- Enduro™ (`enduro`)
+- Enduro™ 3 (`enduro3`)
+- Enduro™ 4 (`enduro4`)
+- epix™ (Gen 2) / quatix® 7 Sapphire (`epix2`)
+- epix™ Pro (Gen 2) 42mm (`epix2pro42mm`)
+- epix™ Pro (Gen 2) 47mm / quatix® 7 Pro (`epix2pro47mm`)
 - epix™ Pro (Gen 2) 51mm / D2™ Mach 1 Pro / tactix® 7 – AMOLED Edition (`epix2pro51mm`)
 - fēnix® 5 Plus (`fenix5plus`)
 - fēnix® 5S Plus (`fenix5splus`)
@@ -43,7 +64,60 @@ A digital face built around the day's sunlight: weather on top, a large time wit
 - fēnix® 9 Pro Solar 47mm (`fenix9prosolar47mm`)
 - fēnix® 9 Pro Solar 51mm (`fenix9prosolar51mm`)
 - fēnix® E (`fenixe`)
+- Forerunner® 165 (`fr165`)
+- Forerunner® 165 Music (`fr165m`)
+- Forerunner® 170 (`fr170`)
+- Forerunner® 170 Music (`fr170m`)
+- Forerunner® 245 (`fr245`)
+- Forerunner® 245 Music (`fr245m`)
+- Forerunner® 255 (`fr255`)
+- Forerunner® 255 Music (`fr255m`)
+- Forerunner® 255s (`fr255s`)
+- Forerunner® 255s Music (`fr255sm`)
+- Forerunner® 265 (`fr265`)
+- Forerunner® 265s (`fr265s`)
+- Forerunner® 570 42mm (`fr57042mm`)
+- Forerunner® 570 47mm (`fr57047mm`)
+- Forerunner® 645 Music (`fr645m`)
+- Forerunner® 70 (`fr70`)
+- Forerunner® 745 (`fr745`)
+- Forerunner® 945 (`fr945`)
+- Forerunner® 945 LTE (`fr945lte`)
+- Forerunner® 955 / Solar (`fr955`)
 - Forerunner® 965 (`fr965`)
+- Forerunner® 970 (`fr970`)
+- Instinct® 3 AMOLED 45mm (`instinct3amoled45mm`)
+- Instinct® 3 AMOLED 50mm (`instinct3amoled50mm`)
+- Instinct® Crossover AMOLED (`instinctcrossoveramoled`)
+- Captain Marvel (`legacyherocaptainmarvel`)
+- First Avenger (`legacyherofirstavenger`)
+- Darth Vader™ (`legacysagadarthvader`)
+- Rey™ (`legacysagarey`)
+- MARQ® (Gen 2) Athlete / Adventurer / Captain / Golfer / Carbon Edition / Commander - Carbon Edition (`marq2`)
+- MARQ® (Gen 2) Aviator (`marq2aviator`)
+- MARQ® (Gen 3) Athlete / Adventurer / Aviator / Commander / Golfer / Diver (`marq3`)
+- MARQ® Adventurer (`marqadventurer`)
+- MARQ® Athlete (`marqathlete`)
+- MARQ® Aviator (`marqaviator`)
+- MARQ® Captain / MARQ® Captain: American Magic Edition (`marqcaptain`)
+- MARQ® Commander (`marqcommander`)
+- MARQ® Driver (`marqdriver`)
+- MARQ® Expedition (`marqexpedition`)
+- MARQ® Golfer (`marqgolfer`)
+- Venu® (`venu`)
+- Venu® 2 (`venu2`)
+- Venu® 2 Plus (`venu2plus`)
+- Venu® 2S (`venu2s`)
+- Venu® 3 (`venu3`)
+- Venu® 3S (`venu3s`)
+- Venu® 4 41mm (`venu441mm`)
+- Venu® 4 45mm / D2™ Air X15 (`venu445mm`)
+- Venu® Mercedes-Benz® Collection (`venud`)
+- Venu® Sq (`venusq`)
+- Venu® Sq 2 (`venusq2`)
+- Venu® Sq 2 Music (`venusq2m`)
+- Venu® Sq. Music Edition (`venusqm`)
+- Venu® X1 (`venux1`)
 - vívoactive® 3 Music (`vivoactive3m`)
 - vívoactive® 4 (`vivoactive4`)
 - vívoactive® 4S (`vivoactive4s`)
@@ -51,7 +125,9 @@ A digital face built around the day's sunlight: weather on top, a large time wit
 - vívoactive® 6 (`vivoactive6`)
 <!-- watches:end -->
 
-These are the watches the face compiles for with strict type checking. It has not yet been run on any of them, in the simulator or on a device.
+These are the watches the face compiles for with strict type checking: every round or rectangular watch with at least 64 colours and Connect IQ 3.2 or later. It has not yet been run on any of them, in the simulator or on a device.
+
+On rectangular screens (Venu Sq series, Venu X1) the layout is centred vertically.
 
 ## What it shows
 
@@ -98,8 +174,8 @@ None.
 
 ## Known limitations
 
-- Not yet run in the simulator or on a watch, so memory use on older watches (fēnix 5 Plus and 6S series, vívoactive 3 Music) is unconfirmed.
-- Round screens only.
-- The vívoactive 3 Music has no sunrise and sunset data, so it shows the grey default curve.
+- Not yet run in the simulator or on a watch, so memory use on older watches with a 96 KB limit (for example the fēnix 5 Plus and 6S series, Forerunner 245 and 945) is unconfirmed.
+- Not available for the Instinct series (two-colour screens) or the Forerunner 55 (16 colours), because the design relies on grey and accent colours.
+- The D2 Air, Forerunner 645 Music, Venu D and vívoactive 3 Music stop at Connect IQ 3.2, which has no sunrise and sunset data, so they show the grey default curve. The same happens on other watches running firmware older than Connect IQ 3.3.
 - The date is always month/day, and the weather icon has no night variants.
 - Field text is limited to the characters in the bitmap font: digits, A to Z and `: / - % . °`.

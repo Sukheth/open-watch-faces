@@ -132,7 +132,12 @@ def gallery():
         shots = images_in(sections.get("Screenshots", ""))
         rel = f"faces/{face.name}"
         preview = f'<a href="{rel}"><img src="{rel}/{shots[0]}" width="160" alt="{title}"></a>' if shots else ""
-        watches = ", ".join(name or f"`{pid}`" for pid, name in watch_entries(text))
+        entries = watch_entries(text)
+        if len(entries) > 5:
+            # too many to list in a table cell: link to the face's own list
+            watches = f"{len(entries)} watches ([list]({rel}#compatible-watches))"
+        else:
+            watches = ", ".join(name or f"`{pid}`" for pid, name in entries)
         rows.append(f"| {preview} | **[{title}]({rel})**<br>{description or ''} | {watches} |")
     return "\n".join(rows)
 

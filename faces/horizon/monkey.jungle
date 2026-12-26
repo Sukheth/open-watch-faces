@@ -5,3 +5,11 @@ base.sourcePath = source
 # <iq:depends> entry in manifest.xml if the face does not use FaceKit.
 base.barrelPath = ../../barrels/common/monkey.jungle
 base.FaceKit.annotations = Data;AlwaysOn
+
+# Sunrise and sunset lookups need Connect IQ 3.3. Watches that stop at 3.2
+# get the empty (:noSunTimes) variant of HorizonView.querySunTimes instead.
+base.excludeAnnotations = noSunTimes
+d2air.excludeAnnotations = sunTimes
+fr645m.excludeAnnotations = sunTimes
+venud.excludeAnnotations = sunTimes
+vivoactive3m.excludeAnnotations = sunTimes
