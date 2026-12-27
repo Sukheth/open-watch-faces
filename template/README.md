@@ -14,9 +14,9 @@ One line that says what the face looks like and what makes it different.
 
 ## Compatible watches
 
-<!-- Generated from manifest.xml. Edit the manifest, then run scripts/faces.py sync. -->
+<!-- Generated: a download table with one row per watch in manifest.xml, linked to the
+     current version in CHANGELOG.md. Edit those files, then run scripts/faces.py sync. -->
 <!-- watches:start -->
-- `fr965`
 <!-- watches:end -->
 
 ## What it shows
@@ -29,9 +29,11 @@ One line that says what the face looks like and what makes it different.
 
 ## Install
 
-- **Build it yourself:** from the repository root run `scripts/build.sh template-face`, then copy the `.prg` for your watch from `faces/template-face/bin/` to the `GARMIN/APPS` folder on the watch over USB.
-- **Prebuilt:** download the `.prg` for your watch from the repository's [Releases](https://github.com/Sukheth/open-watch-faces/releases).
-<!-- If you have published the face yourself, add: - **Connect IQ Store:** <link> -->
+1. Find your watch under [Compatible watches](#compatible-watches) and download its file.
+2. Connect the watch to a computer over USB and copy the file into the watch's `GARMIN/APPS` folder. The [main README](../../README.md#install-a-face) has the details.
+
+To build it yourself instead, run `scripts/build.sh template-face` from the repository root; the files appear in `faces/template-face/bin/`.
+<!-- If you have published the face yourself, add: You can also install it from the Connect IQ Store: <link> -->
 
 <!-- Add a "## Settings" section here only if the face has user options. -->
 
