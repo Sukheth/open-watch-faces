@@ -11,7 +11,11 @@ A split digital face: hours and minutes in tall block digits on either side of a
 ## Compatible watches
 
 <!-- watches:start -->
-- Forerunner® 965 (`fr965`)
+Version 0.1.0 · [release notes](https://github.com/Sukheth/open-watch-faces/releases/tag/meridian-v0.1.0) · [changelog](CHANGELOG.md)
+
+| Watch | Download |
+|---|---|
+| Forerunner® 965 | [`meridian-0.1.0-fr965.prg`](https://github.com/Sukheth/open-watch-faces/releases/download/meridian-v0.1.0/meridian-0.1.0-fr965.prg) |
 <!-- watches:end -->
 
 The layout uses absolute pixel positions for 454×454 round screens.
@@ -31,8 +35,10 @@ In always-on mode the face shows only the time, as dim thin seven-segment digits
 
 ## Install
 
-- **Build it yourself:** from the repository root run `scripts/build.sh meridian`, then copy `faces/meridian/bin/meridian-fr965.prg` to the `GARMIN/APPS` folder on your watch over USB.
-- **Prebuilt:** download `meridian-fr965.prg` from the repository's [Releases](https://github.com/Sukheth/open-watch-faces/releases) and copy it to `GARMIN/APPS` the same way.
+1. Find your watch under [Compatible watches](#compatible-watches) and download its file.
+2. Connect the watch to a computer over USB and copy the file into the watch's `GARMIN/APPS` folder. The [main README](../../README.md#install-a-face) has the details.
+
+To build it yourself instead, run `scripts/build.sh meridian` from the repository root; the files appear in `faces/meridian/bin/`.
 
 ## Permissions
 

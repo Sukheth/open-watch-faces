@@ -12,13 +12,18 @@ gen="$root/scripts/gen_font.py"
 digits="0123456789"
 caps="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
-# Screen sizes (round, width in pixels). 260 is the base set in resources/;
-# the others override it through resources-round-<size>x<size>/.
-for size in 218 240 260 280 390 416 454 466; do
-    if [ "$size" = "260" ]; then
+# One entry per screen family: <resource folder qualifier>:<screen width>.
+# Font sizes follow the width. round-260x260 is the base set in resources/;
+# the others override it through resources-<qualifier>/.
+for entry in round-218x218:218 round-240x240:240 round-260x260:260 round-280x280:280 \
+             round-360x360:360 round-390x390:390 round-416x416:416 round-454x454:454 \
+             round-466x466:466 rectangle-240x240:240 rectangle-320x360:320 rectangle-448x486:448; do
+    qualifier="${entry%%:*}"
+    size="${entry##*:}"
+    if [ "$qualifier" = "round-260x260" ]; then
         out="$face/resources/fonts"
     else
-        out="$face/resources-round-${size}x${size}/fonts"
+        out="$face/resources-$qualifier/fonts"
     fi
     mkdir -p "$out"
 

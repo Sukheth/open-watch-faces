@@ -18,7 +18,7 @@ Thanks for adding a face. This page lists what every face needs and why. CI chec
    ```
 5. Add screenshots, fill in the face's README, then:
    ```sh
-   scripts/faces.py sync     # regenerates the watch list and the gallery
+   scripts/faces.py sync     # regenerates the download table, the gallery and WATCHES.md
    scripts/faces.py check    # the same checks CI runs
    ```
 6. Open a pull request.
@@ -27,9 +27,10 @@ Thanks for adding a face. This page lists what every face needs and why. CI chec
 
 ### Structure
 
-- **One folder (checked).** Everything lives in `faces/<name>/`: `manifest.xml`, `monkey.jungle`, `source/`, `resources/`, `README.md`, `screenshots/`. The folder name is lowercase letters, digits and hyphens.
+- **One folder (checked).** Everything lives in `faces/<name>/`: `manifest.xml`, `monkey.jungle`, `source/`, `resources/`, `README.md`, `CHANGELOG.md`, `screenshots/`. The folder name is lowercase letters, digits and hyphens.
 - **Its own app ID (checked).** The `id` in `manifest.xml` is the face's identity on watches and in the store. `scripts/new-face.sh` generates one; never copy it from another face.
-- **Stay in your folder.** A pull request for a face changes only that face's folder, plus the generated gallery in the root README. Changes to `barrels/common/` or `scripts/` go in a separate pull request.
+- **Stay in your folder.** A pull request for a face changes only that face's folder, plus the two generated files (`WATCHES.md` and the gallery in the root README). Changes to `barrels/common/` or `scripts/` go in a separate pull request.
+- **A version for every change (checked).** `CHANGELOG.md` starts with the current version, for example `## 0.2.0`, followed by what changed. Any change to a face adds a new entry at the top; see [Versions and releases](#versions-and-releases).
 - **No build output or keys.** `bin/`, `.prg`, `.iq` and signing keys are ignored by git; keep it that way.
 
 ### Code
@@ -68,15 +69,29 @@ Each face's README is its landing page. Use these sections, in this order **(che
 |---|---|
 | `# Name` and a one-line description | What the face looks like and what makes it different. |
 | `## Screenshots` | 1 to 3 PNG captures from the simulator or a device, stored in `screenshots/`. The first is used in the gallery. On AMOLED watches, include the always-on view. |
-| `## Compatible watches` | Generated from the manifest by `scripts/faces.py sync`. Do not edit by hand. |
+| `## Compatible watches` | A download table, one row per watch, generated from the manifest and the changelog by `scripts/faces.py sync`. Do not edit by hand. |
 | `## What it shows` | Every data field, and what appears when there is no data. |
-| `## Install` | Build command and Releases link; the Connect IQ Store link if you have published it. |
+| `## Install` | The two install steps and the build command, as in the template; the Connect IQ Store link if you have published it. |
 | `## Settings` | Only if the face has user options. |
 | `## Permissions` | Each permission in the manifest and why it is needed, or "None." |
 | `## Credits and licences` | Author, and the source and licence of every font and image. |
 | `## Known limitations` | Optional. |
 
 To capture a screenshot, run the face in the simulator and use its **Save Screenshot** menu command.
+
+## Versions and releases
+
+Each face is versioned and released on its own.
+
+- **The version lives in `CHANGELOG.md`.** Its first entry is the current version. Bump the first number for a redesign or a change that resets users' settings, the second for new features or newly supported watches, and the third for fixes. Start at `0.1.0`; a face moves to `1.0.0` once it has been confirmed on a real watch.
+- **Contributors bump, maintainers release.** In your pull request, add the changelog entry and run `scripts/faces.py sync`, which points the download table at the new version. After the merge, a maintainer runs:
+  ```sh
+  scripts/release.sh night-owl
+  ```
+  It rebuilds the face for every watch in its manifest and publishes them as release `night-owl-v<version>`, with files named `night-owl-<version>-<watch>.prg` and the changelog entry as the notes. `--dry-run` builds and stages the files without publishing.
+- **Releases are never edited.** To change anything, including adding a watch, add a new version. Older versions stay on the Releases page.
+
+The download links go live when the maintainer publishes the release, so they can be dead for a short time after a merge.
 
 ## Licensing of contributions
 

@@ -4,27 +4,36 @@ Community-built watch faces for Garmin watches, written in Monkey C with the Con
 
 This is an independent community project. It is not affiliated with or endorsed by Garmin.
 
+**Looking for a face for your watch? Go to [Find your watch](WATCHES.md):** every supported watch, with the faces available for it and a direct download for each.
+
 ## Faces
 
 <!-- faces:start -->
-| Preview | Face | Works on |
-|---|---|---|
-| <a href="faces/horizon"><img src="faces/horizon/screenshots/preview.png" width="160" alt="Horizon"></a> | **[Horizon](faces/horizon)**<br>A digital face built around the day's sunlight: weather on top, a large time with an accent-coloured colon, and a curve showing where the sun is between sunrise and sunset. Three data fields and the accent colour are yours to choose. | epix™ Pro (Gen 2) 51mm / D2™ Mach 1 Pro / tactix® 7 – AMOLED Edition, fēnix® 5 Plus, fēnix® 5S Plus, fēnix® 5X Plus, fēnix® 6 / 6 Solar / 6 Dual Power, fēnix® 6 Pro / 6 Sapphire / 6 Pro Solar / 6 Pro Dual Power / quatix® 6, fēnix® 6S / 6S Solar / 6S Dual Power, fēnix® 6S Pro / 6S Sapphire / 6S Pro Solar / 6S Pro Dual Power, fēnix® 6X Pro / 6X Sapphire / 6X Pro Solar / tactix® Delta Sapphire / Delta Solar / Delta Solar - Ballistics Edition / quatix® 6X / 6X Solar / 6X Dual Power, fēnix® 7 / quatix® 7, fēnix® 7 Pro, fēnix® 7 Pro - Solar Edition (no Wi-Fi), fēnix® 7S, fēnix® 7S Pro, fēnix® 7X / tactix® 7 / quatix® 7X Solar / Enduro™ 2, fēnix® 7X Pro, fēnix® 7X Pro - Solar Edition (no Wi-Fi), fēnix® 8 43mm, fēnix® 8 47mm / 51mm / tactix® 8 47mm / 51mm / quatix® 8 47mm / 51mm, fēnix® 8 Pro 47mm / 51mm / MicroLED / quatix® 8 Pro 47mm / 51mm, fēnix® 8 Solar 47mm, fēnix® 8 Solar 51mm / tactix® 8 Solar 51mm, fēnix® 9 43mm, fēnix® 9 47mm / 51mm, fēnix® 9 Pro 43mm, fēnix® 9 Pro 47mm, fēnix® 9 Pro 51mm, fēnix® 9 Pro Solar 47mm, fēnix® 9 Pro Solar 51mm, fēnix® E, Forerunner® 965, vívoactive® 3 Music, vívoactive® 4, vívoactive® 4S, vívoactive® 5, vívoactive® 6 |
-| <a href="faces/meridian"><img src="faces/meridian/screenshots/preview.png" width="160" alt="Meridian"></a> | **[Meridian](faces/meridian)**<br>A split digital face: hours and minutes in tall block digits on either side of an orange centre line, with training status, date and four stats around them. | Forerunner® 965 |
+| Preview | Face | Latest version | Watches |
+|---|---|---|---|
+| <a href="faces/horizon"><img src="faces/horizon/screenshots/preview.png" width="160" alt="Horizon"></a> | **[Horizon](faces/horizon)**<br>A digital face built around the day's sunlight: weather on top, a large time with an accent-coloured colon, and a curve showing where the sun is between sunrise and sunset. Three data fields and the accent colour are yours to choose. | [0.2.0](https://github.com/Sukheth/open-watch-faces/releases/tag/horizon-v0.2.0) | [110](faces/horizon#compatible-watches) |
+| <a href="faces/meridian"><img src="faces/meridian/screenshots/preview.png" width="160" alt="Meridian"></a> | **[Meridian](faces/meridian)**<br>A split digital face: hours and minutes in tall block digits on either side of an orange centre line, with training status, date and four stats around them. | [0.1.0](https://github.com/Sukheth/open-watch-faces/releases/tag/meridian-v0.1.0) | [1](faces/meridian#compatible-watches) |
 <!-- faces:end -->
 
 ## Install a face
 
-Each face's README lists the watches it supports.
-
-1. Get the `.prg` file for your watch model: download it from [Releases](https://github.com/Sukheth/open-watch-faces/releases), or build it yourself (see below).
+1. Open [Find your watch](WATCHES.md), find your model and download the file for the face you want. Each face's own page has the same downloads, plus screenshots and details.
 2. Connect the watch to a computer over USB. On macOS, recent watches need an MTP file-transfer app such as OpenMTP to show up as a drive.
-3. Copy the `.prg` into the `GARMIN/APPS` folder on the watch and disconnect.
+3. Copy the downloaded `.prg` file into the `GARMIN/APPS` folder on the watch and disconnect.
 4. Pick the face from the watch's watch-face menu.
 
-Some faces are also on the Connect IQ Store, published by their authors. When that is the case, the face's README links to it.
+Some faces are also on the Connect IQ Store, published by their authors. When that is the case, the face's page links to it.
 
-## Build a face
+## Versions
+
+Each face has its own version number and its own releases, so an update to one face never touches another.
+
+- A face's version and history are in its `CHANGELOG.md`.
+- Each version is published as a release named after the face, for example `horizon-v0.2.0`, with one file per watch named `<face>-<version>-<watch>.prg`.
+- The download links on this site always point to the latest version. Older versions stay on the [Releases](https://github.com/Sukheth/open-watch-faces/releases) page.
+- Versions below 1.0 have not yet been confirmed on a real watch.
+
+## Build a face yourself
 
 You need Java 11 or newer and the Connect IQ SDK, installed with Garmin's [SDK Manager](https://developer.garmin.com/connect-iq/sdk/) along with the device files for the watches you want to build for.
 
@@ -54,11 +63,12 @@ That copies `template/` to `faces/night-owl/` with a fresh app ID. Design the fa
 ## Repository layout
 
 ```
-faces/<face>/     one self-contained Connect IQ project per watch face
+faces/<face>/     one self-contained watch face: code, resources, README, CHANGELOG
 barrels/common/   FaceKit, an optional shared library (data readings, always-on helpers)
 template/         starter face copied by scripts/new-face.sh
-scripts/          build, scaffolding, font generation and checks
+scripts/          build, new face, release, font generation and checks
 skills/           an agent skill for building watch faces (see skills/README.md)
+WATCHES.md        generated index of every watch and the faces available for it
 ```
 
 ## Licence

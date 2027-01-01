@@ -4,7 +4,8 @@
 
 ## Checklist for a new or changed face
 
-- [ ] Everything is inside `faces/<name>/` (plus the regenerated gallery in the root README)
+- [ ] Everything is inside `faces/<name>/` (plus the regenerated `WATCHES.md` and root README gallery)
+- [ ] `CHANGELOG.md` has a new entry at the top with a new version number
 - [ ] `scripts/build.sh <name>` passes for every watch in the manifest
 - [ ] I ran the face on every listed watch, in the simulator or on the device
 - [ ] AMOLED watches: the always-on view lights under 10% of the screen and shifts every minute

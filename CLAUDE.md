@@ -13,7 +13,8 @@ scripts/build.sh                   # build every face and the template, strict t
 scripts/build.sh meridian          # one face, every watch in its manifest
 scripts/build.sh meridian fr965    # one face, one watch
 scripts/faces.py check             # manifest/README/gallery checks (what CI's first job runs)
-scripts/faces.py sync              # regenerate "Compatible watches" blocks and the root README gallery
+scripts/faces.py sync              # regenerate each face's download table, the root README gallery and WATCHES.md
+scripts/release.sh <face> [--dry-run]         # build every watch and publish release <face>-v<version>
 scripts/new-face.sh <name> ["Display Name"]   # scaffold faces/<name>/ from template/
 faces/meridian/fonts-src/build-fonts.sh       # regenerate Meridian's bitmap fonts (needs Pillow)
 ```
@@ -29,7 +30,8 @@ Running in the simulator needs a GUI session: `connectiq`, then `monkeydo <prg> 
 - **`faces/<name>/`** is one Connect IQ project: `manifest.xml` (own app ID, products, permissions), `monkey.jungle`, `source/`, `resources/`, `README.md`, `screenshots/`. A build takes exactly one manifest, which is why faces are separate projects rather than one app.
 - **`barrels/common/`** is FaceKit, a Monkey Barrel linked by source through each face's jungle (`base.barrelPath = ../../barrels/common/monkey.jungle`) and declared in the face's manifest (`<iq:depends name="FaceKit" .../>`). Sub-modules are opt-in by annotation (`base.FaceKit.annotations = Data;AlwaysOn`). A new sub-module needs its annotation added to the barrel's `manifest.xml`. The barrel lists no products and no permissions, so keep permission-dependent code in faces.
 - **`template/`** is a buildable starter face. `scripts/new-face.sh` copies it and rewrites `TemplateFace`, `Template Face`, `template-face`, the app ID and the barrel path (`../barrels` becomes `../../barrels`). Keep those tokens intact when editing the template.
-- **Generated README blocks:** the watch list between `<!-- watches:start/end -->` in each face README and the gallery between `<!-- faces:start/end -->` in the root README are written by `scripts/faces.py sync`. `check` fails if they are stale, so run `sync` after changing a manifest, a face title/description or a first screenshot.
+- **Generated files:** the download table between `<!-- watches:start/end -->` in each face README, the gallery between `<!-- faces:start/end -->` in the root README, and all of `WATCHES.md` are written by `scripts/faces.py sync`. `check` fails if they are stale, so run `sync` after changing a manifest, a changelog version, a face title/description or a first screenshot. Never edit them by hand.
+- **Versions and releases:** each face is versioned on its own. The first `## x.y.z` heading in `faces/<name>/CHANGELOG.md` is its current version; any change to a face adds a new entry. `scripts/release.sh <face>` publishes release `<face>-v<version>` with files named `<face>-<version>-<watch>.prg`, from `origin/main` only. Published releases are never edited. The repository URL used in download links is `REPO_URL` in `scripts/faces.py`.
 - **CI** (`.github/workflows/ci.yml`): `check` always runs. `build` needs Garmin's SDK and device files, which cannot be redistributed, so it downloads them with repository secrets and stores only `Sdks/`, `Devices/` and `current-sdk.cfg` in the Actions cache (never the whole folder, which holds the login token). Fork pull requests build only on a cache hit.
 
 ## Agent skill
@@ -49,6 +51,7 @@ Running in the simulator needs a GUI session: `connectiq`, then `monkeydo <prg> 
 - Watch faces may only request `Background`, `Communications`, `ComplicationSubscriber`, `Positioning`, `UserProfile`.
 - Every face has a unique manifest `id`; never copy one.
 - The face README follows the fixed section order in `CONTRIBUTING.md`, with 1 to 3 screenshots.
+- Every face has a `CHANGELOG.md`, and every change to a face bumps its version there.
 - Only openly licensed fonts and images, with the licence kept in the face folder. No other brands' names or designs.
 
 ## Meridian specifics
