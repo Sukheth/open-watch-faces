@@ -19,7 +19,7 @@ The skill is self-contained and works outside this repository. Its scripts need 
 
 ## Keeping it current
 
-- The facts come from the documentation bundled with Connect IQ SDK 9.2.0 and from building the faces in this repository. Each reference says where something was not verified.
+- The facts come from the documentation bundled with Connect IQ SDK 9.2.0 and from building the faces in this repository; the device table was generated with SDK 9.3.1. Each reference says where something was not verified.
 - `garmin-watch-face/references/devices.md` is generated from the SDK's device pages. After an SDK update run:
 
   ```sh

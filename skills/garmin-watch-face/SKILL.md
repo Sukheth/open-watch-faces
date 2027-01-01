@@ -7,7 +7,7 @@ description: Build, port, debug and publish Garmin Connect IQ watch faces in Mon
 
 A watch face is the most constrained Connect IQ app type: it takes no input, wakes once a minute, has around 64 to 128 KB of memory on most watches, and must look right on screens from 163 to 486 pixels across with two very different display technologies. Most mistakes come from treating it like a normal app. This skill gives the workflow and the hard limits; the reference files hold the detail.
 
-Facts here come from the documentation bundled with Connect IQ SDK 9.2.0 and from building real faces with it. Where something was not verified, it says so. When a detail matters and you have the SDK installed, check its local docs (`<sdk>/doc/`) instead of trusting memory: API levels and device lists change with every SDK release.
+Facts here come from the documentation bundled with Connect IQ SDK 9.2.0 and from building real faces with it; the device table was generated with SDK 9.3.1. Where something was not verified, it says so. When a detail matters and you have the SDK installed, check its local docs (`<sdk>/doc/`) instead of trusting memory: API levels and device lists change with every SDK release.
 
 ## Reference files
 
@@ -15,12 +15,12 @@ Read the one that matches what you are doing; you rarely need all of them.
 
 | File | Read it when |
 |---|---|
-| `references/devices.md` | Choosing target watches, or you need a product id, screen size, colour depth or memory limit. Lists all 136 watch-face-capable devices by screen family. |
+| `references/devices.md` | Choosing target watches, or you need a product id, screen size, colour depth or memory limit. Lists all 150 watch-face-capable devices by screen family, with display type and API level. |
 | `references/compatibility.md` | Making one face work on several watches: relative layout, per-size fonts, AMOLED versus MIP, API-level guards, memory. |
 | `references/watch-face-api.md` | Writing the face: lifecycle, always-on rules, where each piece of data comes from and which permission it needs, user settings. |
 | `references/resources-and-fonts.md` | Manifest, jungle file, resource folders, custom bitmap fonts, bitmaps, strings, shared libraries (barrels). |
 | `references/monkey-c.md` | Language rules and the strict type-checker errors you will actually hit, with fixes. |
-| `references/build-test-publish.md` | Compiler flags, headless builds, the simulator, CI, sideloading, the store, and the licence rules on fonts, brands and Garmin's files. |
+| `references/build-test-publish.md` | Compiler flags, headless builds, the simulator, CI, sideloading, the store, the licence rules on fonts, brands and Garmin's files, and versions and releases. |
 
 Bundled scripts (run them, no need to read them first):
 
@@ -34,7 +34,7 @@ Bundled scripts (run them, no need to read them first):
 
 - **Find the SDK.** It is not on `PATH`. Its folder is in `current-sdk.cfg` under `~/Library/Application Support/Garmin/ConnectIQ/` (macOS), `~/.Garmin/ConnectIQ/` (Linux) or `%APPDATA%\Garmin\ConnectIQ\` (Windows). Java 11 or newer is required.
 - **See what you can build.** Run `scripts/devices.py installed`. The compiler needs each watch's device files, which only Garmin's SDK Manager can download (it needs a Garmin login). A watch that is not installed cannot be built, so it cannot honestly be listed as supported. If the user wants a watch that is missing, tell them to add it in the SDK Manager.
-- **Read the project's own rules.** In a multi-face repository look for `CONTRIBUTING.md`, a `template/` folder and scaffolding or check scripts, and use them instead of hand-rolling files. In the open-watch-faces repository that means `scripts/new-face.sh`, `scripts/build.sh` and `scripts/faces.py check`.
+- **Read the project's own rules.** In a multi-face repository look for `CONTRIBUTING.md`, a `template/` folder and scaffolding or check scripts, and use them instead of hand-rolling files. In the open-watch-faces repository that means `scripts/new-face.sh`, `scripts/build.sh`, and `scripts/faces.py sync` and `check`; each face also has a `CHANGELOG.md` that holds its version (step 8).
 
 ### 2. Decide what the face needs before choosing watches
 
@@ -93,6 +93,10 @@ Compiling proves nothing about how the face looks.
 ### 7. Report what was and was not verified
 
 Say plainly which of these happened: compiled for which watches, run in the simulator on which, run on a real device. A preview image is a rendered preview, not a screenshot; label it. List a watch as supported only at the level you verified, and say when support is compile-only. Users install these on hardware you cannot see, so an overstated claim becomes someone's blank watch.
+
+### 8. Version the change
+
+If the project versions its faces, record the change before you finish. In the open-watch-faces repository every change to a face, including adding a watch, puts a new entry with a new version number at the top of `faces/<name>/CHANGELOG.md`, followed by `scripts/faces.py sync` to point the generated download links at it. Publishing the release is the maintainer's step (`scripts/release.sh <face>`); do not publish one unless the user asks. Section 12 of `references/build-test-publish.md` has the rules.
 
 ## Limits to design within
 

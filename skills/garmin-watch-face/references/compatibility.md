@@ -18,7 +18,7 @@ Contents:
 | Axis | Range | Where to find it |
 |---|---|---|
 | Screen shape | round (most), rectangle, semi-round, semi-octagon | `devices.md` |
-| Resolution | 163×156 up to 448×486, in 18 screen families | `devices.md` |
+| Resolution | 163×156 up to 448×486, in 19 screen families | `devices.md` |
 | Display technology | AMOLED (and a few LCD), colour MIP, monochrome MIP | Colour count in `devices.md`; `displayType` from `scripts/devices.py installed` |
 | Colours | 65536, 64, 14, 8 or 2 | `devices.md` |
 | API level | 1.4 on the oldest to 6.x on current watches | `scripts/devices.py installed` |

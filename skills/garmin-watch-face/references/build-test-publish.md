@@ -232,3 +232,25 @@ These constrain what may be committed or published. They are easy to break by ac
 **Keys and build output.** Never commit signing keys, `.prg`, `.iq` or `bin/`.
 
 When a repository has its own contribution rules, they usually encode these points; follow them and mention any conflict rather than deciding silently.
+
+## 12. Versions and releases
+
+A `.prg` loads only on the product it was built for, so a release of one face is a set of files, one per watch. Keep that set coherent:
+
+- **One version per face, not per repository.** An update to one face should never look like an update to another.
+- **Keep the version with the face**, in a changelog whose first entry is the current version, so a version cannot change without a note of what changed.
+- **Rebuild every watch at every version** and name each file with the face, the version and the product id, for example `horizon-0.2.0-fr965.prg`. The product id in the name is how a user picks the right file.
+- **Never edit a published release.** Anything new, including one more supported watch, is a new version. Older versions stay available as history.
+- **Numbering:** first number for a redesign or a change that resets users' settings, second for new features or newly supported watches, third for fixes. Stay below 1.0.0 until the face has been confirmed on a real watch.
+
+In the open-watch-faces repository this is implemented as follows (read `CONTRIBUTING.md` there for the current rules):
+
+| Piece | What it does |
+|---|---|
+| `faces/<name>/CHANGELOG.md` | The first `## x.y.z` heading is the face's current version. `scripts/faces.py version <name>` prints it. |
+| `scripts/faces.py sync` | Regenerates the download table in the face's README, the gallery in the root README and `WATCHES.md` (every watch with the faces available for it), all linked to the current version. Never edit those by hand. |
+| `scripts/faces.py check` | Fails when a face has no changelog version or when a generated file is stale. |
+| `scripts/release.sh <name>` | Maintainer step, run from `main` after a merge: rebuilds every watch in the manifest and publishes release `<name>-v<version>` with the changelog entry as its notes. Versions below 1.0.0 are marked pre-release. `--dry-run` stages the files without publishing. |
+
+So when you change a face there: add a changelog entry at the top with the new version, run `scripts/faces.py sync`, then `scripts/faces.py check`, and leave publishing to the maintainer unless the user asks you to release. The download links point at the new version as soon as the change merges, and go live when the release is published.
+
